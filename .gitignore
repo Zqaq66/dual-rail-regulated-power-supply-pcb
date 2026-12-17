@@ -1,0 +1,9 @@
+# Altium Designer
+History/
+Project Logs*/
+Project Outputs*/
+*.Zip
+*.LOG
+*.drc
+*.html
+__Previews/
