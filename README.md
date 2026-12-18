@@ -10,7 +10,24 @@
 - 稳压芯片：LM7812 / LM7912（±12V）、LM7805 / LM7905（±5V）
 - 整流二极管 1N4007，大容量电解电容滤波（1000µF），0.1µF / 0.33µF 去耦
 - 每路带保险丝（200mA）和 LED 指示，板上预留 USB 接口与红外相关器件位置
-- 原理图、PCB 图和完整元器件清单见 [`docs/schematic-pcb-bom.pdf`](docs/schematic-pcb-bom.pdf)
+- 输入 220V 市电，双 12V / 5W 变压器降压，1N4007 桥式整流，1000µF / 35V 电解电容滤波
+- 原理图、PCB 图和完整元器件清单见 [`docs/schematic-pcb-bom.pdf`](docs/schematic-pcb-bom.pdf)，参数与制作记录见 [`docs/design-notes.md`](docs/design-notes.md)
+
+![Altium 原理图](images/altium-schematic.jpg)
+
+![Altium PCB 手动布线](images/altium-pcb-layout.jpg)
+
+## 上电测试
+
+通电后万用表实测（照片见 `images/test-*.jpg`）：
+
+| 测量点 | 读数 |
+| --- | --- |
+| +12V 输出 | **12.06 V** |
+| -12V 输出 | **-12.17 V** |
+| 5V 输出 | **5.02 V / 5.06 V**（两次测量） |
+
+![+12V 输出实测 12.06V](images/test-plus-12v.jpg)
 
 ## 制作流程
 
@@ -27,7 +44,7 @@
 ├── altium/    Altium 工程（.PrjPcb / 原理图 .SchDoc / PCB .PcbDoc / BOM）
 ├── gerber/    Gerber 输出（底层铜、底层阻焊、板框、顶层丝印、钻孔文件）
 ├── docs/      原理图+PCB+BOM 合并 PDF、底层图 PDF
-└── images/    菲林底片与实物照片
+└── images/    工程截图、菲林底片、实物与上电测试照片
 ```
 
 ## 打开方式
@@ -36,4 +53,4 @@
 
 ## 说明
 
-本仓库只保留工程本身与制作记录，课程课件、实验指导和报告原件未收录。
+本仓库保留工程本身与整理后的制作记录；课程课件、实验指导和报告原件未收录。
